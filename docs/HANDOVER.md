@@ -212,3 +212,22 @@ Authorization: Bearer <XG_API_KEY>
 4. 将定稿图集接入网页版 `src/render/sprites.ts` 与 `src/render/actor.ts`。
 5. 补充 `README.md`、构建脚本说明，以及出图脚本从 `E:\shpd-web` 迁入本仓库（或改为 submodule）。
 6. 建立 CI：`npm run build` + `npm run test`。
+
+## 8. 配套仓库与美术索引
+
+| 仓库 | 内容 |
+|---|---|
+| https://github.com/weiaitao05/lotm-pixel-dungeon | **本仓库**：网页版原型（TypeScript + Vite） |
+| https://github.com/weiaitao05/shpd-lotm | Java 改皮源码、80px 图集、出图脚本、**全部定稿美术预览** |
+
+美术入口：`shpd-lotm` 仓库的 `docs/ART-PIPELINE.md`，包含
+
+- 完整管线（AI 生成 → 125 色量化 → 单帧裁切 → 待机 4 帧 → 80px 图集 → 装机）
+- 风格锁定表（头身比、色块、描边、配色、光源唯一性、禁止项）
+- 已定稿内容：**5 批 × 6 只 = 30 只怪物** + **6 个职业角色**，预览图在 `art/preview/`
+- 已装机图集：`dm100 / guard / tengu / necromancer / swarm / spectral_necromancer` 及六个职业
+- 待机动画进度：第一/二/三批各 6/6 完成；第四批 3/6；第五批 0/6
+- 复现命令与踩坑记录
+
+**注意版本差异**：目前只有上述 6 个怪物完成 80px 替换，`rat / gnoll / brute / monk` 等仍是旧 40px 图集；新出的 30 只怪物形象尚未装进游戏。
+
